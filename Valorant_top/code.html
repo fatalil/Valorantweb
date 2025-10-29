@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html class="dark" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VALORANT Insight - Competitive Scene Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f46e5", // Using a vibrant purple-blue as primary
+                        "secondary": "#00ffff", // Cybernetic blue for accents
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        .active-link .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-[#101022]/80 backdrop-blur-lg">
+<div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<div class="flex items-center gap-6">
+<a class="flex items-center gap-3" href="#">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="VALORANT Insight Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqQfHqBmP1ohvREMbfJDkbOQGG1euanl7XP5hVpgpb1FuL6bW30DwGNdb2mToL91SqbIyl6269Fhpa5UPJoskm0KaowOXWeiVwDBGxx1KeIP6Skr5QMz6vmyi0Fm9YY5mJ-tHAQnydWyAK2m2lDL0EKYKsxOY8I04_R8X9J2xslqq0rEEqoGSYiFXt9kCSJJG39rMqtN822UEjt5mlnvWu1MT2__O_T0IN4B-QtJxggpohMLUucJq0I_ZbgzvWvmyTL8P2EEVhYFA");'></div>
+<div class="hidden sm:block text-white text-lg font-bold font-display">VALORANT Insight</div>
+</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-white hover:text-secondary transition-colors" href="#">トップページ</a>
+<a class="text-sm font-medium text-white/70 hover:text-secondary transition-colors" href="#">Tactics Lab</a>
+<a class="text-sm font-medium text-white/70 hover:text-secondary transition-colors" href="#">Agents Dossier</a>
+<a class="text-sm font-medium text-white/70 hover:text-secondary transition-colors" href="#">Pro Play Insights</a>
+<a class="text-sm font-medium text-white/70 hover:text-secondary transition-colors" href="#">Community Data</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#9292c9]">search</span>
+<input class="form-input w-full rounded-lg border-none bg-[#232348] py-2 pl-10 pr-4 text-sm text-white placeholder:text-[#9292c9] focus:outline-none focus:ring-2 focus:ring-primary" placeholder="検索..." type="search"/>
+</div>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-[#232348] text-white/80 hover:bg-primary/50 hover:text-white transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 p-4 sm:p-6 lg:p-8">
+<div class="mx-auto flex max-w-7xl flex-col gap-8">
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+<div class="col-span-1 lg:col-span-2">
+<div class="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-cover bg-center shadow-2xl shadow-primary/20" data-alt="VALORANT tournament highlight video" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDib1zFnbA8MoHiHuFw1StHCMbl_-lGizBk8aU8rNW1_PM1CvU7fdKMPw3YUdbSsAcn1SEGF9MCk4N6KTm9N7ZynPoMAcjWnzTp4wnzNBQ7CNOOoY-eI3A6E8d3SHVY_srxjYzy3ZbJW1zQWCLXPsJGvBhcm2aSeCa4v9whQCPZ2q3JyiVdE6rmIZeF8cJ3Svn6fsT8w-8flP53KKgPzI7J8ea679EvdNLRfmysgaz1O1-1lER5eQniJYE4H9-GH-_iIRjTAs-3IEA");'>
+<div class="absolute inset-0 bg-black/30"></div>
+<div class="absolute bottom-6 left-6 z-10 text-white">
+<h2 class="font-display text-3xl font-bold">VCT Masters Tokyo: Grand Finals</h2>
+<p class="mt-1 font-display text-white/80">FNATIC vs. Evil Geniuses - An Epic Showdown</p>
+</div>
+<button class="relative flex size-16 shrink-0 items-center justify-center rounded-full bg-primary/80 text-white backdrop-blur-sm transition-transform duration-200 hover:scale-110 hover:bg-primary">
+<span class="material-symbols-outlined !text-4xl">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="col-span-1 flex flex-col justify-between gap-4">
+<div class="flex items-center gap-4 rounded-xl border border-primary/20 bg-[#1a1a33] p-4 transition-colors duration-200 hover:border-primary">
+<div class="size-16 shrink-0 rounded-full bg-cover bg-center" data-alt="Portrait of pro player TenZ" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBBepxHVMl79k7kWUmHnex5Q8kxjQZTFPS0ESW-pMLTu93yvzlVi6RdNi5HPb2SJv55ugpXufQb-Px-0CzY4smOeJeJAK-TrGqA5bAHExazARMXN2zZoPyUn-GIoshXVrGKAXMs7lFs4KT_W_EbJWNS-Nr0uqX6j08FFYaPq43TgqN-8EEZKv7dAKi5EvjdDV_hxV_UIhkI2ljyufGlWwZzHwx8vxuDfkvaCVCC_CTwxBN_mXk9dGm9VeqBpaCDTaJn7agjpqxCs3M");'></div>
+<div>
+<h3 class="font-display text-lg font-bold text-white">TenZ</h3>
+<p class="font-display text-sm text-[#9292c9]">Sentinels</p>
+</div>
+<a class="ml-auto text-primary transition-colors duration-200 hover:text-secondary" href="#"><span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="flex items-center gap-4 rounded-xl border border-primary/20 bg-[#1a1a33] p-4 transition-colors duration-200 hover:border-primary">
+<div class="size-16 shrink-0 rounded-full bg-cover bg-center" data-alt="Portrait of pro player aspas" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCHQtY_UKq37d3Phvq-xvkjoNdP2UOZp8zlzn_qBp1reWtXwLequPtv7wT_YAfRvtvZeQG4X42Np85tJ_RYlhg-AhmhGtU5Jh4zn5xCWuI-F80lFz0069gXvfIcKCjtmsuup8g8fFGC4-wWiTi2p4Rayyv3Op6yMWZoNAV42axRFPHImzLGEEtoZ_ElwLtH1XIecKWYBRzclgywtmpWCqZiJdajys-P5Mi_39k8TsQz2jZcHoo_djCwq8A8PbOIGy7MyzMN9pdVh5s");'></div>
+<div>
+<h3 class="font-display text-lg font-bold text-white">aspas</h3>
+<p class="font-display text-sm text-[#9292c9]">Leviatán</p>
+</div>
+<a class="ml-auto text-primary transition-colors duration-200 hover:text-secondary" href="#"><span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="flex items-center gap-4 rounded-xl border border-primary/20 bg-[#1a1a33] p-4 transition-colors duration-200 hover:border-primary">
+<div class="size-16 shrink-0 rounded-full bg-cover bg-center" data-alt="Portrait of pro player Derke" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUQ8WwAK3pkQ9tJVKlKlw924oNuCSpDETp9wSKabBV3DUsmUA9FoZYva5RkmSxu-2HgdBB0Pe_UssCeftkljqsMg-JiosQnYfJ3fpiA8uXXicNBK5ZD4wS4ukjuOMtoCfqDJjmKWkocfobYnJ6Ve5CKtGb4T4nUKfhLPPs1MQtsEpcQnkyO_Fiojo8KK2bAaDIOjairyQ9JT-JIobzWbNm5QrAlrPCcNAuEtuF0D5n_M0ird-QiTYbZMO5Evq9xYM4bz-UfaFnCxQ");'></div>
+<div>
+<h3 class="font-display text-lg font-bold text-white">Derke</h3>
+<p class="font-display text-sm text-[#9292c9]">FNATIC</p>
+</div>
+<a class="ml-auto text-primary transition-colors duration-200 hover:text-secondary" href="#"><span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-col gap-8">
+<div>
+<h2 class="px-4 pb-3 pt-5 font-display text-[22px] font-bold leading-tight tracking-[-0.015em] text-white">最新ニュースと注目記事</h2>
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+<div class="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-transparent bg-[#1a1a33] transition-all duration-300 hover:border-primary/50">
+<div class="aspect-video bg-cover bg-center" data-alt="Top-down map view of Ascent" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLsAHp-NqHIwts4ppd1iGhCZ3-z5vknY_JW49VO2QSRfk9TXSMTbuuU83_hJtpElwMiyLadgDrBW8obQ3uE8AUD4QHlNCkL3RqnwHrP7m_nwuXhK4Y3IeTB3G8bCUw-EwghXNJduvuuPoHLHUZAiX5S0lLEcJhKI1FqFd1N062DC7K1g6Xe75newLKYTJUh-fjFb7Nebh23IdwOnUe9kdhGUolDg8sVyyXUEZfaPf58G_ztLQzmBEa58f5AelkoSxCqjEAeJYxDaE");'></div>
+<div class="flex flex-grow flex-col p-4">
+<p class="font-display text-xs font-bold uppercase text-primary">戦術解説</p>
+<h3 class="mt-1 font-display text-lg font-bold text-white transition-colors group-hover:text-secondary">Mastering Ascent: Pro-Level Site Takes and Retakes</h3>
+<p class="mt-2 flex-grow font-display text-sm text-white/60">A deep dive into the most common and effective strategies used by top teams on Ascent.</p>
+<p class="mt-4 font-display text-xs text-white/40">May 21, 2024</p>
+</div>
+</div>
+<div class="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-transparent bg-[#1a1a33] transition-all duration-300 hover:border-primary/50">
+<div class="aspect-video bg-cover bg-center" data-alt="Cypher's Spycam view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPTriFtgR0-UohpXIPF0UXFgrwEmaNgq2_-etivI-SjdeTNbCeMvgR4XfQEDyomIw7Npv7wBKqPc0jckQQ7MD-_OQVigGVTVxQcbXxuFeZ3DkR4O1cG-bc9XjeN-eVk7niCrGiDzjPQ7m_e_AXjjjOZU90AnMENHUWfkZq56iUfyoMmFLHnfg2PheUoNSDtqzkGaWITyDpuS03vinXIk0s0LnT8DdZveaXNo44RaoMSFz5D6svrVBR0hF5Wpbh0e9MYOqCXdwos_M");'></div>
+<div class="flex flex-grow flex-col p-4">
+<p class="font-display text-xs font-bold uppercase text-primary">エージェント深掘り</p>
+<h3 class="mt-1 font-display text-lg font-bold text-white transition-colors group-hover:text-secondary">The Cypher Renaissance: How Pros are Redefining the Sentinel Meta</h3>
+<p class="mt-2 flex-grow font-display text-sm text-white/60">Examining the setups and lurk timings that have brought Cypher back into the competitive spotlight.</p>
+<p class="mt-4 font-display text-xs text-white/40">May 20, 2024</p>
+</div>
+</div>
+<div class="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-transparent bg-[#1a1a33] transition-all duration-300 hover:border-primary/50">
+<div class="bg-cover bg-center aspect-video" data-alt="A pro player interview" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJoGQcVMXAS2VCV9hKOJiDOCe9kCYVseuYzrP8qZNEH3A3Or1bEmBXfJ8AzH9oCX4Ox9uAuBWk60v5DC5XDfTNQ8wflGPHPfxTwnDOxQ6zia254zXJYFiisXi-rEb7lMpgztEwB7porGBrWSCu4Wdn2iOVHvaUxI9RmThHwoGFBhSif1PrnfgUo2D-kfBiSPdDOCcTPHVxC_nkd_IDHE6Dbx0k_kuZYqcn_r7j81p_4X9Cof9sTXTAl9avizo2r56DkU-AJi9jfVA");'></div>
+<div class="p-4 flex flex-col flex-grow">
+<p class="text-primary text-xs font-bold uppercase font-display">プロのインタビュー</p>
+<h3 class="text-white text-lg font-bold mt-1 group-hover:text-secondary transition-colors font-display">"Confidence is Key": An Exclusive Interview with Derke</h3>
+<p class="text-white/60 text-sm mt-2 flex-grow font-display">The FNATIC star shares his thoughts on the current meta, his practice routine, and his mindset for big matches.</p>
+<p class="text-white/40 text-xs mt-4 font-display">May 19, 2024</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h2 class="px-4 pb-3 pt-5 font-display text-[22px] font-bold leading-tight tracking-[-0.015em] text-white">Pro Player Spotlight</h2>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-6">
+<div class="group relative flex aspect-[3/4] flex-col justify-end gap-3 overflow-hidden rounded-xl bg-cover bg-center p-4" data-alt="Pro player Zekken in a dynamic pose" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuASUk_cMwatXXTWh3pfCXXJWvojwcwlnHGwWpa1eqX9kMe0_e929A1GK8S68N0d64aFDRzEwbMRSjNTUk-maUrjQIFpGWkcGBbaMdFpke5WNmvCs7ZVutrCgbJZRaaGgfxln02Y6GEDUmNYfSLpeHs7uYGHMia-zAzNikRDKQfnwW3yelCBdI6mTnAMn7R0XLyCb2RDY-bWBSoAmkgKOyqRsqszMj_L4F486L4zaH3UX7gf2vdnw_Q6mtGBPsMBi0MnGESLJwkudIo");'>
+<p class="font-display text-xl font-bold leading-tight text-white transition-transform duration-300 group-hover:translate-y-0 translate-y-2">Zekken</p>
+<p class="font-display text-sm font-normal leading-tight text-white/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">The Duelist Prodigy</p>
+</div>
+<div class="group relative flex aspect-[3/4] flex-col justify-end gap-3 overflow-hidden rounded-xl bg-cover bg-center p-4" data-alt="Pro player Leo in a focused pose" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMQdpLnw-SDj2AC5r3NJ43eV9qp1z-fUWrNAyWJd_AQrENYqEGgNqse_I0j-ubpG2VL3u1vu5bSCQLwTwprrp0Dn_CRmSCZZvJTNc6YU6AtDaV0NIOs_1Xzc8ZfNfD54WU2DZysZ69HdYJtL8t99UNvK7oznrDHExVNgD-5IwrUpx_pFoE4IyDBgftKUwUqWnVrYH3Z8Y6zf8s3K8tl-bOiR43CraP4j-DBs05CGrsqSMmWzyXuhXuezteKESW9FOygWYCoNPDKl0");'>
+<p class="font-display text-xl font-bold leading-tight text-white transition-transform duration-300 group-hover:translate-y-0 translate-y-2">Leo</p>
+<p class="font-display text-sm font-normal leading-tight text-white/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">Initiator Mastermind</p>
+</div>
+<div class="group relative flex aspect-[3/4] flex-col justify-end gap-3 overflow-hidden rounded-xl bg-cover bg-center p-4" data-alt="Pro player Chronicle in a calm pose" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBM2i3Ssky5_uvOUHSp4FCa5m7jG-YlN0aiy3S6MlXZHU3sjL-b5WQFbvZ7T5l0malZN8IXec7ft0uF0rkUv-d3CGkDyFFqmo_I2xdkPDJ3CKowqlSia9xAh24F1oC59xXY0IqF_e-fMBqwzFhR4hSiEm0ielZBXiE8XFEDaZMe-bG7ue0Grs8kqGzW2JwnMeu3EORbqaQfQCMTVvk2UYynCSe8yvjKrDQdgg_P6I1kSjSHWIRLjptRNVyK20kIOw3o31pUN22zFWI");'>
+<p class="font-display text-xl font-bold leading-tight text-white transition-transform duration-300 group-hover:translate-y-0 translate-y-2">Chronicle</p>
+<p class="font-display text-sm font-normal leading-tight text-white/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">The Clutch King</p>
+</div>
+<div class="group relative flex aspect-[3/4] flex-col justify-end gap-3 overflow-hidden rounded-xl bg-cover bg-center p-4" data-alt="Pro player Alfajer in a determined pose" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuA-eIrt0lCjg0DuKNaZvW0dEvsacYJhjdZB_-5hd_kQF2h71hivKIfdiTDO7kBKsS-TO7H1ATYn5w1iQoxW_94ybbJnslcBiIcSW55bk9c3ubV5_ntC3GtzWFzRTkTWIrQTH1H62rwPEOnBYET-XEBT7iu_cWI2rsh7dYrpI7QPuXiAoFimghaTnVCNqn9nGVZkC0Gtr4BYH8LNOPenl9Pir7UO3c3nRaFOdEG87xJqA4eeY9XK_nvTz8herFPjeReWn23dvWDHynU");'>
+<p class="font-display text-xl font-bold leading-tight text-white transition-transform duration-300 group-hover:translate-y-0 translate-y-2">Alfajer</p>
+<p class="font-display text-sm font-normal leading-tight text-white/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">Sentinel Anchor</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-[#111122] text-white/70">
+<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+<div class="flex flex-col items-center justify-between gap-6 border-b border-white/10 pb-6 md:flex-row">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="VALORANT Insight Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqQfHqBmP1ohvREMbfJDkbOQGG1euanl7XP5hVpgpb1FuL6bW30DwGNdb2mToL91SqbIyl6269Fhpa5UPJoskm0KaowOXWeiVwDBGxx1KeIP6Skr5QMz6vmyi0Fm9YY5mJ-tHAQnydWyAK2m2lDL0EKYKsxOY8I04_R8X9J2xslqq0rEEqoGSYiFXt9kCSJJG39rMqtN822UEjt5mlnvWu1MT2__O_T0IN4B-QtJxggpohMLUucJq0I_ZbgzvWvmyTL8P2EEVhYFA");'></div>
+<span class="text-lg font-bold text-white">VALORANT Insight</span>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+<a class="hover:text-secondary" href="#">Tactics Lab</a>
+<a class="hover:text-secondary" href="#">Agents Dossier</a>
+<a class="hover:text-secondary" href="#">Pro Play Insights</a>
+<a class="hover:text-secondary" href="#">Community Data</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="hover:text-secondary" href="#">
+<svg fill="currentColor" height="20" viewBox="0 0 16 16" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"></path>
+</svg>
+</a>
+<a class="hover:text-secondary" href="#">
+<svg fill="currentColor" height="20" viewBox="0 0 16 16" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+</svg>
+</a>
+<a class="hover:text-secondary" href="#">
+<svg fill="currentColor" height="20" viewBox="0 0 16 16" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"></path>
+</svg>
+</a>
+</div>
+</div>
+<div class="flex flex-col items-center justify-between gap-4 pt-6 text-sm sm:flex-row">
+<p class="text-white/50">© 2024 VALORANT Insight. All rights reserved.</p>
+<div class="flex items-center gap-4">
+<a class="hover:text-secondary" href="#">プライバシーポリシー</a>
+<a class="hover:text-secondary" href="#">利用規約</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>
